@@ -283,6 +283,9 @@ $handler = static function() use (&$routes, &$bbn, &$cfg, &$lastExec): void {
     }*/
   }
   finally {
+    if (isset($cache)) {
+      $cache->clearLocalCache();
+    }
     if (isset($bbn->mvc)) {
       foreach (['perm', 'pref', 'user', 'options'] as $key) {
         if (isset($bbn->mvc->inc->$key)) {
