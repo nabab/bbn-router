@@ -33,6 +33,10 @@ return (function(): array
           );
         }
 
+        if ((strpos($value, '/run/secrets/') === 0) && !strpos($value, '../') && file_exists($value)) {
+          $value = rtrim(@file_get_contents($value) ?: '');
+        }
+
         return $value;
       },
       $tmp
